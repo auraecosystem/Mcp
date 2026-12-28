@@ -28,7 +28,6 @@ fastly-mcp.exe --http :9000 --encrypt-tokens --allowed-commands-file base.txt --
 
 # Testing with sanitization and inline commands (note escaped quotes)
 fastly-mcp.exe --sanitize --allowed-commands service execute '{\"command\":\"service\",\"args\":[\"list\"]}'
-
 uv add "mcp[cli]" pydantic
 MCP_SANDBOX_ROOTS="/workspace/repo" uv run python -c '
 import asyncio
