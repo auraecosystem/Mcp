@@ -1,3 +1,12 @@
+git clone https://github.com/fastly/fastly-agent-toolkit.git ~/fastly-agent-toolkit
+mkdir -p .agents/skills
+cp -R ~/fastly-agent-toolkit/skills/{fastly-cli,viceroy} .agents/skills/
+claude plugin install fastly-agent-toolkit@claude-plugins-official
+codex plugin marketplace add https://github.com/fastly/mcp
+codex plugin add fastly-mcp@fastly-local
+cd ~/fastly-agent-toolkit
+gemini extensions link .
+
 # All features with file-based allowlist
 fastly-mcp --http --sanitize --encrypt-tokens --allowed-commands-file custom.txt
 
